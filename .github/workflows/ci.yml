@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (Node ${{ matrix.node }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    # The whole suite runs in under a second; anything near this limit is a hang.
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        # Windows is a first-class target: the server is typically started by
+        # a desktop MCP client there.
+        os: [ubuntu-latest, windows-latest]
+        node: [20, 24]
+    steps:
+      # Actions are pinned to a commit so a moved tag cannot change what runs.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+      # No install step: the package has no dependencies.
+      - run: node --test

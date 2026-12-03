@@ -1,0 +1,36 @@
+{
+  "name": "mapy-geocode-mcp",
+  "version": "0.1.0",
+  "description": "Unofficial local (stdio) MCP server: turn a place or address into coordinates via the Mapy.com geocoding API and report how far it is from your home point.",
+  "license": "MIT",
+  "author": "Lukas Behounek",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lbehounek/mapy-geocode-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "geocoding",
+    "mapy.com",
+    "mapy.cz",
+    "distance"
+  ],
+  "type": "module",
+  "bin": {
+    "mapy-geocode-mcp": "bin/mapy-geocode-mcp.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.34.4",
+  "scripts": {
+    "test": "node --test"
+  }
+}
